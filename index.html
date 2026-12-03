@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impe Skimpy — Coming Soon</title>
+<meta name="description" content="Impe Skimpy: change your Apollo preamp's impedance without the added harmonics of a Unison plugin. Mac app + AU / VST3 / AAX. Coming soon.">
+<meta property="og:title" content="Impe Skimpy — Coming Soon">
+<meta property="og:description" content="Mic and instrument impedance control for Apollo interfaces. macOS app + AU / VST3 / AAX plugin.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23111'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23ddd'/%3E%3Cline x1='16' y1='16' x2='10' y2='21' stroke='%23111' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #161616; --panel: #212121; --panel-2: #2a2a2a; --line: #333;
+    --text: #f2f2f2; --muted: #9a9a9a; --dim: #666;
+    --green: #33cc66; --orange: #ff8c1a; --blue: #3d8bff;
+    --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+  /* Header */
+  header { padding: 22px 0; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.01em; text-decoration: none; }
+  .badge {
+    font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase;
+    color: var(--orange); border: 1px solid rgba(255,140,26,.45); border-radius: 999px; padding: 7px 12px;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .led { width: 8px; height: 8px; border-radius: 50%; background: var(--orange);
+         box-shadow: 0 0 6px 1px rgba(255,140,26,.8), 0 0 16px 4px rgba(255,140,26,.3);
+         animation: pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .45; } }
+  @media (prefers-reduced-motion: reduce) { .led { animation: none; } html { scroll-behavior: auto; } }
+
+  /* Hero */
+  .hero { padding: 56px 0 72px; display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; }
+  h1 { font-size: clamp(44px, 7vw, 80px); line-height: 1; letter-spacing: -.035em; margin: 18px 0 20px; font-weight: 800; }
+  .lede { font-size: clamp(18px, 2.2vw, 21px); color: #cfcfcf; max-width: 34ch; margin: 0 0 28px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 10px;
+    font-weight: 600; text-decoration: none; border: 1px solid var(--line); background: var(--panel);
+    transition: background .15s, border-color .15s;
+  }
+  .btn:hover { background: var(--panel-2); border-color: #444; }
+  .btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .btn.primary:hover { background: #5a9dff; }
+  .formats { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { font: 500 12px/1 var(--mono); color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 7px 9px; }
+
+  /* Device panel mock */
+  .device {
+    background: linear-gradient(180deg, #262626, #1d1d1d); border: 1px solid var(--line);
+    border-radius: 18px; padding: 24px; box-shadow: 0 30px 80px rgba(0,0,0,.45);
+  }
+  .device h3 { margin: 0 0 4px; font: 700 12px/1 var(--mono); letter-spacing: .12em; color: var(--muted); }
+  .device .readout { font: 500 40px/1.1 var(--mono); margin: 10px 0 4px; letter-spacing: -.02em; }
+  .device .used { color: var(--muted); font-size: 14px; min-height: 44px; }
+  .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 18px 0 22px; }
+  .step {
+    appearance: none; cursor: pointer; border: 1px solid var(--line); background: var(--panel-2); color: var(--muted);
+    border-radius: 8px; padding: 12px 0; font: 500 13px/1 var(--mono); transition: all .15s;
+  }
+  .step:hover { color: var(--text); }
+  .step[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .step:focus-visible, .btn:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill { font: 500 12px/1 var(--mono); color: var(--dim); background: #262626; border: 1px solid var(--line); border-radius: 7px; padding: 9px 12px; }
+  .pill.on { color: #fff; background: var(--blue); border-color: var(--blue); }
+  .pill.link { color: var(--green); border-color: rgba(51,204,102,.5); display: inline-flex; align-items: center; gap: 7px; }
+  .pill.link .led { animation: none; }
+  .meters { display: flex; flex-direction: column; gap: 6px; margin-top: 22px; }
+  .meter { height: 10px; border-radius: 3px; background: #111; position: relative; overflow: hidden; border: 1px solid #2a2a2a; }
+  .meter i { position: absolute; top: 0; bottom: 0; left: 0; width: 40%; transition: width .1s linear;
+             background: linear-gradient(90deg, #2fbf5f 0 70%, #e6c229 85%, #e2533b 100%) left / var(--meter-w, 400px) 100% no-repeat; }
+  .meter i::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 6px, #111 6px 8px); }
+
+  /* Sections */
+  section { padding: 72px 0; border-top: 1px solid #222; }
+  .eyebrow { font: 500 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--orange); }
+  h2 { font-size: clamp(28px, 4vw, 40px); letter-spacing: -.025em; line-height: 1.1; margin: 12px 0 14px; }
+  .sub { color: var(--muted); max-width: 60ch; margin: 0 0 36px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+  .card h4 { margin: 0 0 6px; font-size: 17px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .icon { width: 34px; height: 34px; border-radius: 9px; background: var(--panel-2); display: grid; place-items: center; margin-bottom: 14px; color: var(--green); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: left; padding: 13px 14px; border-bottom: 1px solid var(--line); }
+  th { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  td:last-child { font-family: var(--mono); font-size: 14px; }
+  .table-wrap { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow-x: auto; }
+
+  .notify { text-align: center; }
+  .notify .sub { margin-left: auto; margin-right: auto; }
+  .notify .cta { justify-content: center; }
+
+  footer { border-top: 1px solid #222; padding: 32px 0 48px; color: var(--dim); font-size: 13px; }
+  footer p { margin: 0 0 8px; max-width: 80ch; }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; padding-top: 24px; gap: 40px; }
+    .grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    .grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: repeat(3, 1fr); }
+    .device { padding: 18px; }
+    .device .readout { font-size: 32px; }
+    section { padding: 56px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#0e0e0e" stroke="#3a3a3a"/><circle cx="16" cy="16" r="9" fill="#ddd"/><line x1="16" y1="16" x2="10" y2="21" stroke="#111" stroke-width="2.5" stroke-linecap="round"/></svg>
+      Impe Skimpy
+    </a>
+    <span class="badge"><span class="led"></span>Coming soon</span>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <span class="eyebrow">macOS app · DAW plugin</span>
+      <h1>Dial in your preamp's impedance.</h1>
+      <p class="lede">Change your Apollo preamp's impedance without the added harmonics of a Unison plugin. Get the real impedance switch on a clean preamp, from a simple Mac app or a plugin inside your DAW.</p>
+      <div class="cta">
+        <a class="btn primary" id="notify-link" href="#notify">Get notified</a>
+        <a class="btn" href="#features">What it does</a>
+      </div>
+      <div class="formats">
+        <span class="chip">macOS app</span><span class="chip">AU</span><span class="chip">VST3</span><span class="chip">AAX</span><span class="chip">Apple silicon + Intel</span>
+      </div>
+    </div>
+
+    <div class="device" aria-label="Interactive preview of the impedance selector">
+      <h3>MIC IMPEDANCE · ANALOG 1 + 2</h3>
+      <div class="readout" id="readout">600 Ω</div>
+      <div class="used" id="used"></div>
+      <div class="steps" role="group" aria-label="Mic impedance steps" id="steps"></div>
+      <div class="row">
+        <span class="pill">FILTER</span><span class="pill on">+48V</span><span class="pill">PAD</span><span class="pill">Ø</span>
+        <span class="pill link"><span class="led"></span>LINK</span>
+      </div>
+      <div class="meters" aria-hidden="true">
+        <div class="meter"><i id="m1"></i></div><div class="meter"><i id="m2"></i></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <span class="eyebrow">Features</span>
+      <h2>The preamp controls you reach for, in one place.</h2>
+      <p class="sub">Impe Skimpy talks to the Apollo software already on your Mac. Nothing is installed on the interface and nothing about your UAD setup is changed.</p>
+      <div class="grid">
+        <div class="card"><div class="icon">Ω</div><h4>Impedance, no coloration</h4><p>Five mic steps from 150 Ω to 5.4 kΩ, switched in the hardware. You hear the mic's response change without a Unison plugin's added harmonics or saturation.</p></div>
+        <div class="card"><div class="icon">♪</div><h4>Instrument (Hi‑Z) impedance</h4><p>Eight loads from 2.2 MΩ down to 21 kΩ for the front-panel instrument jacks.</p></div>
+        <div class="card"><div class="icon">◐</div><h4>Gain &amp; input</h4><p>A real knob for gain, plus Mic/Line. Apply on click or live while you turn.</p></div>
+        <div class="card"><div class="icon">⚡</div><h4>+48V, FILTER, PAD, Ø</h4><p>Every preamp button, with a confirmation before phantom power goes on.</p></div>
+        <div class="card"><div class="icon">⛓</div><h4>Stereo link aware</h4><p>Linked pairs move together, so both sides of a stereo mic always match.</p></div>
+        <div class="card"><div class="icon">▮▮</div><h4>Meters &amp; monitor</h4><p>Live input meters, plus TALK, DIM, ALT, MONO and MUTE.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="compat">
+    <div class="wrap">
+      <span class="eyebrow">Compatibility</span>
+      <h2>Built for Apollo and Arrow.</h2>
+      <p class="sub">Impedance switching works on the preamps that support Unison. Other controls work on every mic input.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Interface</th><th>Impedance on</th></tr></thead>
+          <tbody>
+            <tr><td>Apollo Solo · Arrow · Twin · Twin X</td><td>Ch 1–2</td></tr>
+            <tr><td>Apollo x6</td><td>Ch 1–2</td></tr>
+            <tr><td>Apollo · x4 · 8 · x8</td><td>Ch 1–4</td></tr>
+            <tr><td>Apollo 8p · x8p</td><td>Ch 1–8</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sub" style="margin:18px 0 0;font-size:14px">Requires macOS 13 or later and UA's Apollo software (Console) running.</p>
+    </div>
+  </section>
+
+  <section id="notify" class="notify">
+    <div class="wrap">
+      <span class="eyebrow">Launching soon</span>
+      <h2>Be first to try it.</h2>
+      <p class="sub">Watch the project on GitHub to hear when the first release is out.</p>
+      <div class="cta">
+        <a class="btn primary" id="github-link" href="https://github.com/FlightDeckMediaGroup/Impe-Skimpy">Watch on GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© <span id="year">2026</span> Impe Skimpy.</p>
+    <p>Impe Skimpy is an independent project and is not affiliated with, endorsed by or sponsored by Universal Audio, Inc. Apollo, Arrow, Unison and UAD are trademarks of Universal Audio, Inc. Other product names are the property of their owners and are used only to describe compatibility.</p>
+  </div>
+</footer>
+
+<script>
+  // ---- Set your GitHub repository URL here ----
+  const GITHUB_URL = "https://github.com/FlightDeckMediaGroup/Impe-Skimpy";
+  document.getElementById("github-link").href = GITHUB_URL;
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  const steps = [
+    { label: "150 Ω",  read: "150 Ω",  used: "Lowest setting — darker, heavier loading on the mic." },
+    { label: "300 Ω",  read: "300 Ω",  used: "Low-impedance vintage console style." },
+    { label: "600 Ω",  read: "600 Ω",  used: "Classic tube preamp territory." },
+    { label: "2.4k",   read: "2.4 kΩ", used: "Typical modern console and channel-strip loading." },
+    { label: "5.4k",   read: "5.4 kΩ", used: "Apollo default — the most open, lightest load." },
+  ];
+  const wrap = document.getElementById("steps");
+  const readout = document.getElementById("readout");
+  const used = document.getElementById("used");
+  function select(i) {
+    [...wrap.children].forEach((b, j) => b.setAttribute("aria-pressed", String(i === j)));
+    readout.textContent = steps[i].read;
+    used.textContent = steps[i].used;
+  }
+  steps.forEach((s, i) => {
+    const b = document.createElement("button");
+    b.className = "step"; b.type = "button"; b.textContent = s.label;
+    b.addEventListener("click", () => select(i));
+    wrap.appendChild(b);
+  });
+  select(2);
+
+  // Gentle fake meters (disabled for reduced motion)
+  const m1 = document.getElementById("m1"), m2 = document.getElementById("m2");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const setW = () => document.documentElement.style.setProperty("--meter-w", m1.parentElement.clientWidth + "px");
+  setW(); addEventListener("resize", setW);
+  let t = 0;
+  function tick() {
+    t += 0.09;
+    const base = 0.42 + 0.18 * Math.sin(t) + 0.12 * Math.sin(t * 2.7);
+    m1.style.width = Math.max(0.05, Math.min(0.97, base + Math.random() * 0.12)) * 100 + "%";
+    m2.style.width = Math.max(0.05, Math.min(0.97, base + Math.random() * 0.12 - 0.03)) * 100 + "%";
+  }
+  if (still) { m1.style.width = "48%"; m2.style.width = "45%"; } else { setInterval(tick, 90); }
+</script>
+</body>
+</html>

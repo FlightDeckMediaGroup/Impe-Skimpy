@@ -103,10 +103,6 @@
   td:last-child { font-family: var(--mono); font-size: 14px; }
   .table-wrap { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow-x: auto; }
 
-  .notify { text-align: center; }
-  .notify .sub { margin-left: auto; margin-right: auto; }
-  .notify .cta { justify-content: center; }
-
   footer { border-top: 1px solid #222; padding: 32px 0 48px; color: var(--dim); font-size: 13px; }
   footer p { margin: 0 0 8px; max-width: 80ch; }
 
@@ -142,8 +138,7 @@
       <h1>Dial in your preamp's impedance.</h1>
       <p class="lede">Change your Apollo preamp's impedance without the added harmonics of a Unison plugin. Get the real impedance switch on a clean preamp, from a simple Mac app or a plugin inside your DAW.</p>
       <div class="cta">
-        <a class="btn primary" id="notify-link" href="#notify">Get notified</a>
-        <a class="btn" href="#features">What it does</a>
+        <a class="btn primary" href="#features">What it does</a>
       </div>
       <div class="formats">
         <span class="chip">macOS app</span><span class="chip">AU</span><span class="chip">VST3</span><span class="chip">AAX</span><span class="chip">Apple silicon + Intel</span>
@@ -201,16 +196,6 @@
     </div>
   </section>
 
-  <section id="notify" class="notify">
-    <div class="wrap">
-      <span class="eyebrow">Launching soon</span>
-      <h2>Be first to try it.</h2>
-      <p class="sub">Watch the project on GitHub to hear when the first release is out.</p>
-      <div class="cta">
-        <a class="btn primary" id="github-link" href="https://github.com/FlightDeckMediaGroup/Impe-Skimpy">Watch on GitHub</a>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer>
@@ -221,9 +206,6 @@
 </footer>
 
 <script>
-  // ---- Set your GitHub repository URL here ----
-  const GITHUB_URL = "https://github.com/FlightDeckMediaGroup/Impe-Skimpy";
-  document.getElementById("github-link").href = GITHUB_URL;
   document.getElementById("year").textContent = new Date().getFullYear();
 
   const steps = [
